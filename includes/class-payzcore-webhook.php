@@ -163,6 +163,22 @@ class PayzCore_Webhook {
 		// Idempotency: check if already processed (inside the lock).
 		$already_processed = $order->get_meta( '_payzcore_webhook_processed', true );
 		if ( 'yes' === $already_processed && in_array( $payment_event, array( 'payment.completed', 'payment.overpaid' ), true ) ) {
+			// A different transaction means the customer paid twice: tell the merchant once.
+			$known_tx = array( $order->get_meta( '_payzcore_tx_hash', true ), $order->get_meta( '_payzcore_extra_tx_hash', true ) );
+			if ( '' !== $tx_hash && ! in_array( $tx_hash, $known_tx, true ) ) {
+				$order->add_order_note(
+					sprintf(
+						/* translators: 1: paid amount 2: token name 3: network name 4: transaction hash */
+						__( 'Additional payment received for an order that is already paid: %1$s %2$s on %3$s. Transaction: %4$s', 'payzcore-for-woocommerce' ),
+						esc_html( $paid_amount ),
+						esc_html( $token ),
+						esc_html( $network ),
+						esc_html( $tx_hash )
+					)
+				);
+				$order->update_meta_data( '_payzcore_extra_tx_hash', $tx_hash );
+				$order->save();
+			}
 			delete_option( $lock_key );
 			return new WP_REST_Response(
 				array(
@@ -270,7 +286,7 @@ class PayzCore_Webhook {
 
 			case 'payment.expired':
 				// Don't cancel orders that are already paid/completed.
-				if ( in_array( $order->get_status(), array( 'processing', 'completed' ), true ) ) {
+				if ( $order->is_paid() ) {
 					$order->add_order_note( __( 'Ignored payment.expired webhook — order already paid.', 'payzcore-for-woocommerce' ) );
 					break;
 				}
@@ -285,7 +301,7 @@ class PayzCore_Webhook {
 
 			case 'payment.cancelled':
 				// Don't cancel orders that are already paid/completed.
-				if ( in_array( $order->get_status(), array( 'processing', 'completed' ), true ) ) {
+				if ( $order->is_paid() ) {
 					$order->add_order_note( __( 'Ignored payment.cancelled webhook — order already paid.', 'payzcore-for-woocommerce' ) );
 					break;
 				}

@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR PayzCore
+# Copyright (C) 2026 PayzCore
 # This file is distributed under the same license as the PayzCore for WooCommerce package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PayzCore for WooCommerce 1.0.0\n"
+"Project-Id-Version: PayzCore for WooCommerce 1.0.4\n"
 "Report-Msgid-Bugs-To: support@payzcore.com\n"
-"POT-Creation-Date: 2026-02-26 02:11+0300\n"
+"POT-Creation-Date: 2026-12-24 23:33+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,64 +17,96 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: payzcore-woocommerce.php:60
+#. translators: %s: WooCommerce plugin name
+#: payzcore-woocommerce.php:61
 #, php-format
 msgid "%s requires WooCommerce to be installed and active."
 msgstr ""
 
-#: payzcore-woocommerce.php:128
+#: payzcore-woocommerce.php:153
 msgid "Settings"
 msgstr ""
 
-#: includes/class-payzcore-api.php:180
+#: includes/class-payzcore-api.php:104
+msgid "Invalid confirm endpoint URL."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-payzcore-api.php:190
 #, php-format
 msgid "PayzCore API connection failed: %s"
 msgstr ""
 
-#: includes/class-payzcore-api.php:193
+#: includes/class-payzcore-api.php:203
 msgid "Invalid response from PayzCore API."
 msgstr ""
 
-#: includes/class-payzcore-api.php:201
+#: includes/class-payzcore-api.php:211
 msgid "Unknown API error."
 msgstr ""
 
-#: includes/class-payzcore-webhook.php:184
+#. translators: 1: paid amount 2: token name 3: network name 4: transaction hash
+#: includes/class-payzcore-webhook.php:172
+#, php-format
+msgid ""
+"Additional payment received for an order that is already paid: %1$s %2$s on "
+"%3$s. Transaction: %4$s"
+msgstr ""
+
+#: includes/class-payzcore-webhook.php:215
+msgid ""
+"PayzCore: funds arrived after the payment window had expired (late payment). "
+"Check stock and fulfilment before shipping."
+msgstr ""
+
+#. translators: 1: paid amount 2: token name 3: network name 4: explorer link
+#: includes/class-payzcore-webhook.php:234
 #, php-format
 msgid "Payment confirmed. %1$s %2$s received on %3$s. Transaction: %4$s"
 msgstr ""
 
-#: includes/class-payzcore-webhook.php:195
+#: includes/class-payzcore-webhook.php:245
 msgid "Virtual order auto-completed."
 msgstr ""
 
-#: includes/class-payzcore-webhook.php:207
+#. translators: 1: paid amount 2: token name 3: expected amount 4: network name 5: explorer link
+#: includes/class-payzcore-webhook.php:257
 #, php-format
 msgid ""
 "Overpayment detected. %1$s %2$s received (expected %3$s) on %4$s. "
 "Transaction: %5$s"
 msgstr ""
 
-#: includes/class-payzcore-webhook.php:219
+#: includes/class-payzcore-webhook.php:269
 msgid "Virtual order auto-completed (overpaid)."
 msgstr ""
 
-#: includes/class-payzcore-webhook.php:227
+#. translators: 1: paid amount 2: expected amount 3: token name 4: network name
+#: includes/class-payzcore-webhook.php:277
 #, php-format
 msgid ""
 "Partial transfer detected. %1$s of %2$s %3$s received on %4$s. Awaiting "
 "remaining amount."
 msgstr ""
 
-#: includes/class-payzcore-webhook.php:238
+#: includes/class-payzcore-webhook.php:290
+msgid "Ignored payment.expired webhook — order already paid."
+msgstr ""
+
+#: includes/class-payzcore-webhook.php:293
 msgid "Payment monitoring window expired. No sufficient transfer detected."
 msgstr ""
 
-#: includes/class-payzcore-webhook.php:248
+#: includes/class-payzcore-webhook.php:305
+msgid "Ignored payment.cancelled webhook — order already paid."
+msgstr ""
+
+#: includes/class-payzcore-webhook.php:308
 msgid "Payment was cancelled by the merchant."
 msgstr ""
 
-#: includes/class-payzcore-webhook.php:261
+#. translators: %s: event name
+#: includes/class-payzcore-webhook.php:321
 #, php-format
 msgid "Received unhandled event: %s"
 msgstr ""
@@ -90,67 +122,77 @@ msgid ""
 "Arbitrum). Non-custodial: funds are sent directly to your wallet."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:179
+#: includes/class-wc-gateway-payzcore.php:142
+msgid "API URL must use HTTPS."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-wc-gateway-payzcore.php:190
 #, php-format
 msgid ""
 "PayzCore connection failed: %s. Check the API URL and server connectivity."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:190
+#: includes/class-wc-gateway-payzcore.php:201
 msgid ""
 "PayzCore API Key is invalid or the project is inactive. Check your "
 "credentials at app.payzcore.com."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:199
+#. translators: %s: HTTP status code
+#: includes/class-wc-gateway-payzcore.php:210
 #, php-format
 msgid "PayzCore API returned HTTP %s. Please try again."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:210
+#: includes/class-wc-gateway-payzcore.php:221
 msgid "PayzCore returned an invalid response."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:225
+#: includes/class-wc-gateway-payzcore.php:236
 msgid ""
 "Connected but no wallet configured in your PayzCore project. Add a wallet at "
 "app.payzcore.com to accept payments."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:234
+#. translators: 1: network list 2: sync time
+#: includes/class-wc-gateway-payzcore.php:245
 #, php-format
 msgid "PayzCore connected! Available: %1$s. Last sync: %2$s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:259
+#: includes/class-wc-gateway-payzcore.php:270
 msgid "Enter your API Key and click Save to connect with PayzCore."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:277
+#: includes/class-wc-gateway-payzcore.php:288
 msgid "Connected"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:280
+#. translators: %s: list of available networks
+#: includes/class-wc-gateway-payzcore.php:291
 #, php-format
 msgid "Available networks: %s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:287
+#. translators: %s: last sync date/time
+#: includes/class-wc-gateway-payzcore.php:298
 #, php-format
 msgid "Last synced: %s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:290
+#: includes/class-wc-gateway-payzcore.php:301
 msgid "Save settings to re-sync."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:297
+#: includes/class-wc-gateway-payzcore.php:308
 msgid ""
 "Not synced yet. Click Save to connect and fetch your project configuration "
 "from PayzCore."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:325
+#. translators: %s: current store currency code wrapped in <strong>
+#: includes/class-wc-gateway-payzcore.php:355
 #, php-format
 msgid ""
 "Your store currency is %s. PayzCore stablecoin payments require USD as the "
@@ -159,425 +201,542 @@ msgid ""
 "to USD."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:358
+#: includes/class-wc-gateway-payzcore.php:390
 msgid "Setup Guide"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:370
+#: includes/class-wc-gateway-payzcore.php:402
 msgid "Before you begin:"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:371
+#: includes/class-wc-gateway-payzcore.php:403
 msgid "Create a PayzCore account at"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:372
+#: includes/class-wc-gateway-payzcore.php:404
 msgid ""
 "Create a Project and add a Wallet (HD xPub or static addresses) for the "
 "blockchain network you want to use."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:373
+#: includes/class-wc-gateway-payzcore.php:405
 msgid "Copy your API Key and Webhook Secret from the project settings page."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:374
+#: includes/class-wc-gateway-payzcore.php:406
 msgid "Set your Webhook URL in the PayzCore project to:"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:376
+#: includes/class-wc-gateway-payzcore.php:408
 msgid "Enable the payment method below and save."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:377
+#: includes/class-wc-gateway-payzcore.php:409
 msgid ""
 "You must have a wallet configured for the selected blockchain network in "
 "your PayzCore project. If no wallet is set up, payments will fail at "
 "checkout."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:381
+#: includes/class-wc-gateway-payzcore.php:413
 msgid "Enable/Disable"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:383
+#: includes/class-wc-gateway-payzcore.php:415
 msgid "Enable PayzCore stablecoin payments"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:387
+#: includes/class-wc-gateway-payzcore.php:419
 msgid "Title"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:389
+#: includes/class-wc-gateway-payzcore.php:421
 msgid "Payment method title shown during checkout."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:390
+#: includes/class-wc-gateway-payzcore.php:422
 msgid "Stablecoin (USDT/USDC)"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:394
+#: includes/class-wc-gateway-payzcore.php:426
 msgid "Description"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:396
+#: includes/class-wc-gateway-payzcore.php:428
 msgid "Payment method description shown during checkout."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:397
+#: includes/class-wc-gateway-payzcore.php:429
 msgid ""
 "Pay with USDT or USDC stablecoin. Funds go directly to the merchant wallet."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:401
+#: includes/class-wc-gateway-payzcore.php:433
 msgid "API Key"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:405
+#. translators: %s: dashboard URL
+#: includes/class-wc-gateway-payzcore.php:437
 #, php-format
 msgid ""
 "Found in your PayzCore dashboard: %s → Projects → your project → Settings."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:412
+#: includes/class-wc-gateway-payzcore.php:444
 msgid "Connection Status"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:417
+#: includes/class-wc-gateway-payzcore.php:449
 msgid "Webhook Secret"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:421
+#. translators: 1: webhook URL 2: dashboard URL
+#: includes/class-wc-gateway-payzcore.php:453
 #, php-format
 msgid ""
 "Shown once when you create a project (or regenerate keys). Set your Webhook "
 "URL in %2$s to: %1$s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:429
+#: includes/class-wc-gateway-payzcore.php:461
 msgid "API URL"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:431
-msgid "PayzCore API endpoint. Change only if using a self-hosted instance."
+#: includes/class-wc-gateway-payzcore.php:463
+msgid ""
+"PayzCore API endpoint. Change only if using a self-hosted instance. Must use "
+"HTTPS."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:436
+#: includes/class-wc-gateway-payzcore.php:469
 msgid "Payment Expiry (seconds)"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:438
+#: includes/class-wc-gateway-payzcore.php:471
 msgid ""
 "Time in seconds before the payment monitoring expires. Minimum 300 (5 min), "
 "maximum 86400 (24 hr)."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:448
+#: includes/class-wc-gateway-payzcore.php:481
 msgid "Static Wallet Address (Optional)"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:450
+#: includes/class-wc-gateway-payzcore.php:483
 msgid ""
 "If set, all payments will use this fixed address. Customers submit their "
 "transaction hash (TxID) after sending. Leave empty to use HD wallet "
 "addresses derived automatically by PayzCore."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:458
+#: includes/class-wc-gateway-payzcore.php:491
 msgid "Payment Page Texts"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:460
+#: includes/class-wc-gateway-payzcore.php:493
 msgid ""
 "Customize all customer-facing texts. Change these to display your preferred "
 "language on the payment page."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:463
+#: includes/class-wc-gateway-payzcore.php:496
 msgid "Page Title"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:467
+#: includes/class-wc-gateway-payzcore.php:498
+msgid "Complete Your Payment"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:500
 msgid "Main heading on the payment page."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:470
+#: includes/class-wc-gateway-payzcore.php:503
 msgid "Page Subtitle"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:474
-msgid "Subtitle text below the heading."
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:477
-msgid "Amount Label"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:483
-msgid "Amount Warning"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:489
-msgid "Address Label"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:495
-msgid "Time Remaining"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:501
-msgid "Step 1 Text"
+#: includes/class-wc-gateway-payzcore.php:505
+msgid "Send the exact amount below to the provided address"
 msgstr ""
 
 #: includes/class-wc-gateway-payzcore.php:507
+msgid "Subtitle text below the heading."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:510
+msgid "Amount Label"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:512
+msgid "Amount to Send"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:516
+msgid "Amount Warning"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:518
+msgid "Send the exact amount including cents"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:522
+msgid "Address Label"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:524
+msgid "Wallet Address"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:528
+msgid "Time Remaining"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:530
+msgid "Time remaining:"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:534
+msgid "Step 1 Text"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:536
+msgid "Copy the address or scan the QR code"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:540
 msgid "Step 2 Text"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:511
-msgid "Use {amount} and {token} as placeholders."
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:514
-msgid "Step 3 Text"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:520
-msgid "Status: Waiting"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:526
-msgid "Status: Confirming"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:532
-msgid "Status: Confirmed"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:538
-msgid "Status: Expired"
+#: includes/class-wc-gateway-payzcore.php:542
+msgid "Send exactly {amount} {token}"
 msgstr ""
 
 #: includes/class-wc-gateway-payzcore.php:544
+msgid "Use {amount} and {token} as placeholders."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:547
+msgid "Step 3 Text"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:549
+msgid "Wait for blockchain confirmation (automatic)"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:553
+msgid "Status: Waiting"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:555
+msgid "Checking blockchain for your transaction"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:559
+msgid "Status: Confirming"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:561
+msgid "Transfer detected, confirming..."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:565
+msgid "Status: Confirmed"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:567
+msgid "Payment confirmed!"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:571
+msgid "Status: Expired"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:573
+msgid "Payment window expired"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:577
 msgid "Status: Partial"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:550
+#: includes/class-wc-gateway-payzcore.php:579
+msgid "Partial transfer detected"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:583
 msgid "Copied Button"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:556
+#: includes/class-wc-gateway-payzcore.php:585
+msgid "Copied!"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:589
 msgid "Redirecting Text"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:562
+#: includes/class-wc-gateway-payzcore.php:591
+msgid "Redirecting..."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:595
 msgid "Transaction Hash Label"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:566
-msgid "Label for the transaction hash input in static wallet mode."
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:569
-msgid "Transaction Hash Placeholder"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:575
-msgid "Confirm Button Text"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:581
-msgid "Confirmation Success Text"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:587
-msgid "Invalid Hash Text"
-msgstr ""
-
-#: includes/class-wc-gateway-payzcore.php:593
-msgid "Partial Payment Detail"
+#: includes/class-wc-gateway-payzcore.php:597
+msgid "Transaction Hash (TxID)"
 msgstr ""
 
 #: includes/class-wc-gateway-payzcore.php:599
+msgid "Label for the transaction hash input in static wallet mode."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:602
+msgid "Transaction Hash Placeholder"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:604
+msgid "Paste your transaction hash here"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:608
+msgid "Confirm Button Text"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:610
+msgid "Confirm Payment"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:614
+msgid "Confirmation Success Text"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:616
+msgid "Transaction submitted. Awaiting blockchain confirmation."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:620
+msgid "Invalid Hash Text"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:622
+msgid "Invalid transaction hash format. Please enter a valid hex hash."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:626
+msgid "Partial Payment Detail"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:628
+msgid ""
+"Partial transfer detected - Please send the remaining amount to the same "
+"address"
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:632
 msgid "Connection Issue Text"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:618
+#: includes/class-wc-gateway-payzcore.php:634
+msgid "Connection issue. Still trying to check payment status..."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:651
 msgid ""
 "PayzCore API Key should start with \"pk_\". Please check your credentials."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:641
+#: includes/class-wc-gateway-payzcore.php:674
+#: includes/class-wc-gateway-payzcore.php:837
 msgid "Payment configuration is not available. Please contact the store."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:664
-#: includes/class-wc-gateway-payzcore.php:704
+#: includes/class-wc-gateway-payzcore.php:697
+#: includes/class-wc-gateway-payzcore.php:727
+#: includes/class-wc-gateway-payzcore.php:836
 msgid "Stablecoin"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:692
+#: includes/class-wc-gateway-payzcore.php:715
+#: includes/class-wc-gateway-payzcore.php:835
 msgid "Blockchain Network"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:763
+#: includes/class-wc-gateway-payzcore.php:857
 msgid "Please select a valid blockchain network."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:774
+#. translators: 1: token name 2: network name
+#: includes/class-wc-gateway-payzcore.php:868
 #, php-format
 msgid ""
 "%1$s is not available on %2$s. Please select a different token or network."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:863
+#: includes/class-wc-gateway-payzcore.php:957
 msgid "Order not found. Please try again."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:870
+#: includes/class-wc-gateway-payzcore.php:966
 msgid "Invalid order amount."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:923
+#. translators: 1: error code 2: error message
+#: includes/class-wc-gateway-payzcore.php:1019
 #, php-format
 msgid "PayzCore API error [%1$s]: %2$s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:945
+#: includes/class-wc-gateway-payzcore.php:1041
 msgid ""
 "This payment method is temporarily unavailable. The store has not yet "
 "configured the required wallet for the selected blockchain network. Please "
 "choose a different payment method or contact the store."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:947
+#: includes/class-wc-gateway-payzcore.php:1043
 msgid ""
 "This payment method is temporarily unavailable due to a configuration issue. "
 "Please choose a different payment method or contact the store."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:949
+#: includes/class-wc-gateway-payzcore.php:1045
 msgid "Too many requests. Please wait a moment and try again."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:951
+#: includes/class-wc-gateway-payzcore.php:1047
 msgid ""
 "Unable to initiate payment. Please try again or choose a different payment "
 "method."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:960
+#: includes/class-wc-gateway-payzcore.php:1056
 msgid ""
 "Unexpected response from the payment monitoring service. Please try again."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:997
+#. translators: 1: amount 2: token name 3: network name 4: address
+#: includes/class-wc-gateway-payzcore.php:1094
 #, php-format
 msgid "Awaiting %1$s %2$s transfer on %3$s to %4$s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1132
+#: includes/class-wc-gateway-payzcore.php:1249
 msgid "PAYMENT INSTRUCTIONS"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1136
+#. translators: 1: amount 2: token name
+#: includes/class-wc-gateway-payzcore.php:1253
 #, php-format
 msgid "Amount: %1$s %2$s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1142
+#. translators: %s: blockchain network
+#: includes/class-wc-gateway-payzcore.php:1259
 #, php-format
 msgid "Network: %s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1147
+#. translators: %s: wallet address
+#: includes/class-wc-gateway-payzcore.php:1264
 #, php-format
 msgid "Address: %s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1153
+#. translators: %s: expiry date/time
+#: includes/class-wc-gateway-payzcore.php:1270
 #, php-format
 msgid "Expires: %s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1157
-#: includes/class-wc-gateway-payzcore.php:1185
+#: includes/class-wc-gateway-payzcore.php:1274
+#: includes/class-wc-gateway-payzcore.php:1302
 msgid ""
 "Send the exact amount shown above to the address provided. Your order will "
 "be confirmed automatically once the transfer is detected on the blockchain."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1162
+#: includes/class-wc-gateway-payzcore.php:1279
 msgid "Payment Instructions"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1166
+#: includes/class-wc-gateway-payzcore.php:1283
 msgid "Amount:"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1172
+#: includes/class-wc-gateway-payzcore.php:1289
 msgid "Network:"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1178
+#: includes/class-wc-gateway-payzcore.php:1295
 msgid "Address:"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1238
+#: includes/class-wc-gateway-payzcore.php:1360
 msgid "Copy failed"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1244
+#: includes/class-wc-gateway-payzcore.php:1366
 msgid "Unable to check status"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1246
+#: includes/class-wc-gateway-payzcore.php:1368
 msgid "Failed to submit transaction hash. Please try again."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1247
+#: includes/class-wc-gateway-payzcore.php:1369
 msgid "Please enter a transaction hash."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1249
+#: includes/class-wc-gateway-payzcore.php:1371
 msgid "Submitting..."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1271
+#: includes/class-wc-gateway-payzcore.php:1393
 msgid "Invalid order."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1277
-#: includes/class-wc-gateway-payzcore.php:1354
+#: includes/class-wc-gateway-payzcore.php:1400
+#: includes/class-wc-gateway-payzcore.php:1486
 msgid "Order not found."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1282
-#: includes/class-wc-gateway-payzcore.php:1359
+#: includes/class-wc-gateway-payzcore.php:1406
+#: includes/class-wc-gateway-payzcore.php:1492
 msgid "Invalid order key."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1306
+#: includes/class-wc-gateway-payzcore.php:1433
 msgid "Payment ID not found."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1342
+#: includes/class-wc-gateway-payzcore.php:1443
+msgid "Unable to check payment status. Please wait and try again."
+msgstr ""
+
+#: includes/class-wc-gateway-payzcore.php:1472
 msgid "Missing required fields."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1348
+#: includes/class-wc-gateway-payzcore.php:1479
 msgid "Invalid transaction hash format."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1365
+#: includes/class-wc-gateway-payzcore.php:1499
 msgid "Confirmation endpoint not available for this order."
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1378
+#: includes/class-wc-gateway-payzcore.php:1509
+msgid "Unable to verify transaction. Please try again."
+msgstr ""
+
+#. translators: %s: transaction hash
+#: includes/class-wc-gateway-payzcore.php:1517
 #, php-format
 msgid "Customer submitted transaction hash: %s"
 msgstr ""
 
-#: includes/class-wc-gateway-payzcore.php:1384
+#: includes/class-wc-gateway-payzcore.php:1523
 msgid "Transaction hash submitted successfully."
 msgstr ""
 

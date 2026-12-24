@@ -958,9 +958,11 @@ class WC_Gateway_PayzCore extends WC_Payment_Gateway {
 			return array( 'result' => 'failure' );
 		}
 
-		$amount = $order->get_total();
+		// get_total() returns a decimal string ("50.00"); the API expects a JSON number
+		// with at most 6 decimals.
+		$amount = round( (float) $order->get_total(), 6 );
 
-		if ( floatval( $amount ) <= 0 ) {
+		if ( $amount <= 0 ) {
 			wc_add_notice( __( 'Invalid order amount.', 'payzcore-for-woocommerce' ), 'error' );
 			return array( 'result' => 'failure' );
 		}

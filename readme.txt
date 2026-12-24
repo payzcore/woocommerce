@@ -7,7 +7,7 @@ Requires PHP: 7.4
 WC requires at least: 7.0
 WC tested up to: 11.2
 Requires Plugins: woocommerce
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,6 +167,11 @@ Yes. The plugin fully supports WooCommerce High-Performance Order Storage.
 
 == Changelog ==
 
+= 1.0.4 =
+* Fixed: The order total was sent to the API as text instead of a number, which the API could reject with "Unable to initiate payment" at checkout.
+* Fixed: An expired or cancelled event no longer cancels an order that is in a custom paid status.
+* New: A second payment for an order that is already paid is added as an order note.
+
 = 1.0.3 =
 * New: Cart/Checkout Blocks support. PayzCore now appears in the block-based Checkout (network and stablecoin selectors included) and the plugin declares `cart_checkout_blocks` compatibility.
 * Fixed: Paying again for an order after its payment expired or was cancelled returned the old expired payment. A new attempt now uses a new `external_order_id` (`{order_id}-r{8 hex}`).
@@ -211,6 +216,9 @@ Yes. The plugin fully supports WooCommerce High-Performance Order Storage.
 * HPOS (High-Performance Order Storage) compatible
 
 == Upgrade Notices ==
+
+= 1.0.4 =
+Fixes checkout failing with "Unable to initiate payment". No configuration changes needed.
 
 = 1.0.3 =
 Adds Checkout block support and a more reliable webhook lock. No configuration changes needed.
